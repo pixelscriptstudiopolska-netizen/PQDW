@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Test 😏</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #ffe6f0;
+      font-family: Arial, sans-serif;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    h1 { margin-bottom: 30px; }
+
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      margin: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="question">Czy uważasz że jesteś ładna? 😏</h1>
+  <div>
+    <button id="yesBtn">Tak</button>
+    <button id="noBtn">Nie</button>
+  </div>
+
+  <script>
+    const WEBHOOK_URL = "https://discord.com/api/webhooks/1337571726334361660/q3Wz_68ZQXcdjV2SgcpOCXxzIvsf8qkmHNQZYGplNL4e5vSPI2pRZ-ZWrQEGvfMaBm3H";
+
+    const question = document.getElementById("question");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    let yesSize = 18;
+    let noSize = 18;
+    let step = 1;
+
+    function sendToDiscord(pytanie, odpowiedz) {
+      fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          content: `Pytanie: ${pytanie}\nOdpowiedź: ${odpowiedz}`
+        })
+      });
+    }
+
+    noBtn.addEventListener("click", () => {
+      noSize -= 2;
+      yesSize += 5;
+
+      if (noSize < 8) noSize = 8;
+
+      noBtn.style.fontSize = noSize + "px";
+      yesBtn.style.fontSize = yesSize + "px";
+
+      sendToDiscord(question.textContent, "Nie");
+    });
+
+    yesBtn.addEventListener("click", () => {
+      sendToDiscord(question.textContent, "Tak");
+
+      if (step === 1) {
+        question.textContent = "Czy uważasz, że cię kocham? ❤️";
+        yesSize = 18;
+        noSize = 18;
+        yesBtn.style.fontSize = "18px";
+        noBtn.style.fontSize = "18px";
+        step = 2;
+      } else {
+        question.textContent = "No i widzisz 😌❤️";
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+      }
+    });
+  </script>
+
+</body>
+</html>
